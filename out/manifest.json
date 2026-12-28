@@ -1,8 +1,8 @@
 {
   "name": "commandcode-go-for-omp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "target": "omp",
   "extension": "omp/commandcode-quota.ts",
   "archive": "commandcode-go-for-omp.omp.tgz",
-  "sha256": "751b15533c8636fb3f773336870b7770b028d2bd25f03886ac1acf09c66f3377"
+  "sha256": "c2d3f6f7a390d090a5bde8a5c2e37b93ede93c2c4086f2f437684b2685eb08b3"
 }

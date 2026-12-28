@@ -29,7 +29,7 @@ PLUGIN_BASE_URL="${PLUGIN_BASE_URL:-}"
 
 NAME="commandcode-go-for-omp"
 ARCHIVE="${NAME}.omp.tgz"
-VERSION="0.1.0"
+VERSION="0.1.1"
 
 log()  { printf '\033[1;34momp-plugin\033[0m %s\n' "$*"; }
 warn() { printf '\033[1;33momp-plugin\033[0m %s\n' "$*" >&2; }

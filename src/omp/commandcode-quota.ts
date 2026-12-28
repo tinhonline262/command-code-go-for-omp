@@ -19,8 +19,8 @@
  * shared with `/login commandcode` and the auth broker. `/cc-keys` manages
  * them, and an exhausted key is parked until the reset time the billing API
  * reports, which makes omp select the next key. `omp usage` renders the limits
- * below; a compact bar is shown under the editor while a Command Code model is
- * selected.
+ * below; a compact bar is shown under the editor whenever Command Code keys are
+ * stored, including while another provider's model is selected.
  *
  * Install: copy this file into omp's extension directory
  * (`$PI_CODING_AGENT_DIR/extensions/`, default `~/.omp/agent/extensions/`).
@@ -666,14 +666,8 @@ export default function (pi) {
 	async function refresh(ctx) {
 		if (ctx) widgetCtx = ctx;
 		if (!widgetCtx?.hasUI) return;
-		if (widgetCtx.model?.provider !== PROVIDER) {
-			generation += 1;
-			if (visible) {
-				widgetCtx.ui.setWidget(WIDGET_ID, undefined);
-				visible = false;
-			}
-			return;
-		}
+		// Shown regardless of the selected model's provider so quota stays
+		// visible while another provider (e.g. anthropic) is in use.
 		const mine = ++generation;
 
 		// Check EVERY stored key and park the exhausted ones, so the widget shows

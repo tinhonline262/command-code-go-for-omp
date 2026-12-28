@@ -148,7 +148,7 @@ When a Command Code model is selected, a compact usage bar appears directly belo
 | `Mo` | Monthly credit allocation |
 | `▓▓░░░░░░░░ 18%` | How much of that window is already used |
 
-Bar color follows the active Pi theme: green below 70% used, yellow 70–90%, red at or above 90%. With several keys configured, the line starts with the key serving requests and the pool size, e.g. `#2/3 5h ▓▓░░░░░░░░ 18% ...`; when every key is parked it reads `All 3 Command Code keys are quota-limited · next reset ...`. The line refreshes on startup, when the agent settles, on `/model`, and every 60 seconds while it is shown. Switching to a non-Command Code model hides it. Plans without rolling windows omit those segments instead of inventing numbers. A later billing error keeps the last good line instead of clearing it.
+Bar color follows the active Pi theme: green below 70% used, yellow 70–90%, red at or above 90%. With several keys configured, the line starts with the key serving requests and the pool size, e.g. `#2/3 5h ▓▓░░░░░░░░ 18% ...`; when every key is parked it reads `All 3 Command Code keys are quota-limited · next reset ...`. The line refreshes on startup, when the agent settles, on `/model`, and every 60 seconds while it is shown. In omp it stays visible for every stored Command Code key even while another provider's model is selected. Plans without rolling windows omit those segments instead of inventing numbers. A later billing error keeps the last good line instead of clearing it.
 
 This package also includes the former `commandcode-usage-for-pi` command for a detailed dollar report:
 
