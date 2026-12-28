@@ -105,8 +105,8 @@ Failover bằng cách **park**, không proxy:
 bash build-plugin.sh    # dựng lại out/ (tarball + sha256 + manifest)
 ```
 
-Push `main` → GitHub Actions (`.github/workflows/ci.yml` + `deploy.yml`) tự build, scp lên VPS và reload
-nginx. Xem [CONTRIBUTING.md](CONTRIBUTING.md).
+Merge vào `main` → GitHub Actions (`.github/workflows/ci.yml` + `deploy.yml`) tự build và rsync lên VPS.
+Xem [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Đóng góp
 

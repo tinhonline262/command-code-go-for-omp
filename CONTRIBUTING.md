@@ -12,6 +12,8 @@ gh pr checks --watch
 gh pr merge --squash --auto      # tự merge khi đủ kiểm tra và lượt duyệt
 ```
 
+`main` được bảo vệ: không push thẳng, PR phải qua check `build` và được code owner duyệt, chỉ squash merge.
+
 ## Trước khi gửi PR
 
 1. Mở issue (bug hoặc feature) trước; mô tả PR ghi `Closes #số-issue`.
@@ -36,5 +38,5 @@ HOME=$(mktemp -d) PLUGIN_BASE_URL=https://command-code.tkerouters.tech bash inst
 
 ## Deploy
 
-Push `main` → GitHub Actions tự build + scp lên VPS và reload nginx (xem
-`.github/workflows/deploy.yml`). Bạn không cần quyền lên VPS để đóng góp.
+Merge vào `main` → GitHub Actions tự build + rsync lên VPS (xem
+`.github/workflows/deploy.yml`). Secret nằm trong environment `production`. Bạn không cần quyền lên VPS để đóng góp.
