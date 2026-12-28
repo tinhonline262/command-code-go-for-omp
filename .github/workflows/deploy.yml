@@ -43,7 +43,7 @@ jobs:
           sed -i "s/__REV__/${GITHUB_SHA::8}/g" web/index.html
           scp -o StrictHostKeyChecking=accept-new -P "$VPS_PORT" -i ~/.ssh/id_deploy \
             out/commandcode-go-for-omp.omp.tgz out/sha256.txt out/manifest.json install.sh \
-            web/styles.css web/app.js web/index.html \
+            web/styles.css web/app.js web/third-party-notices.txt web/index.html \
             "$VPS_USER@$VPS_HOST:$VPS_PATH/"
 
       - name: Reload nginx + verify live
