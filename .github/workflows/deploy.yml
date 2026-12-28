@@ -37,19 +37,20 @@ jobs:
           printf '%s\n' "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/id_deploy
           chmod 600 ~/.ssh/id_deploy
 
-      - name: Deploy artifacts
+      - name: Deploy artifacts + landing page
         run: |
-          for f in commandcode-go-for-omp.omp.tgz sha256.txt manifest.json; do
-            scp -o StrictHostKeyChecking=accept-new -P "$VPS_PORT" -i ~/.ssh/id_deploy \
-              "out/$f" "$VPS_USER@$VPS_HOST:$VPS_PATH/"
-          done
+          # Cloudflare giữ CSS/JS theo URL đầy đủ, nên đổi ?v= mỗi commit.
+          sed -i "s/__REV__/${GITHUB_SHA::8}/g" web/index.html
           scp -o StrictHostKeyChecking=accept-new -P "$VPS_PORT" -i ~/.ssh/id_deploy \
-            install.sh "$VPS_USER@$VPS_HOST:$VPS_PATH/"
+            out/commandcode-go-for-omp.omp.tgz out/sha256.txt out/manifest.json install.sh \
+            web/styles.css web/app.js web/index.html \
+            "$VPS_USER@$VPS_HOST:$VPS_PATH/"
 
       - name: Reload nginx + verify live
         run: |
           ssh -o StrictHostKeyChecking=accept-new -p "$VPS_PORT" -i ~/.ssh/id_deploy \
             "$VPS_USER@$VPS_HOST" \
             'chown -R www-data:www-data '"$VPS_PATH"' && nginx -t && nginx -s reload'
+          curl -fsS "https://$DOMAIN/" | grep -qF "app.js?v=${GITHUB_SHA::8}"
           curl -fsS -o /dev/null -w "install.sh: %{http_code}\n" "https://$DOMAIN/install.sh"
           curl -fsS -o /dev/null -w "tgz:        %{http_code}\n" "https://$DOMAIN/commandcode-go-for-omp.omp.tgz"

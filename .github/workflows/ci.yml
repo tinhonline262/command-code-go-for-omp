@@ -25,6 +25,8 @@ jobs:
       - name: Shell syntax check
         run: |
           for f in build-plugin.sh install.sh; do bash -n "$f"; echo "OK $f"; done
+      - name: Landing page syntax check
+        run: node --check web/app.js
       # Dựng tarball + manifest; validate manifest omp đọc được.
       - name: Build plugin tarball + manifest
         run: bash build-plugin.sh

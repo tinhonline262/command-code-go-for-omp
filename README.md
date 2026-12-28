@@ -53,6 +53,7 @@ nhiều key: key nào hết hạn mức thì được "park" tới lúc reset, o
 | --- | --- |
 | [`src/`](src/README.md) | Plugin nguồn (bản phái sinh MIT, xem [Ghi nhận](#ghi-nhận)) |
 | `out/` | Artifacts đóng gói: tarball + `sha256.txt` + `manifest.json` |
+| `web/` | Landing page tĩnh (HTML, CSS, JS, không cần build); xem thử: `python3 -m http.server -d web` |
 | `.github/workflows/` | CI + deploy tới VPS |
 
 ## Bắt đầu

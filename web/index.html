@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#050812">
+    <title>Command Code Go cho omp: thanh quota và tự chuyển key</title>
+    <meta name="description" content="Plugin mã nguồn mở cho omp: cài bằng một lệnh curl, xem quota từng tài khoản Command Code, key hết hạn mức thì tự sang key khác.">
+    <meta property="og:title" content="Command Code Go cho omp">
+    <meta property="og:description" content="Cài bằng một lệnh curl. Thanh quota cho từng tài khoản, tự chuyển key khi hết hạn mức.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://command-code.tkerouters.tech/">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232c4cfd'/%3E%3Cpath fill='%23fff' d='M6 7h20v4H6zM6 14h13v4H6zM6 21h7v4H6z'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;700&family=Instrument+Serif:ital@1&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="styles.css?v=__REV__">
+    <script src="app.js?v=__REV__" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Tới nội dung chính</a>
+    <div class="progress" aria-hidden="true"></div>
+
+    <header class="header">
+      <div class="frame frame-pad header-bar">
+        <a class="logo" href="#top" aria-label="Command Code Go cho omp, đầu trang">
+          <svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M1 3h24v5H1zM1 10.500h16v5H1zM1 18h9v5H1z"/></svg>
+          <span>cc-go<em>/omp</em></span>
+        </a>
+        <nav class="nav" aria-label="Chính">
+          <a href="#steps">Cài đặt</a>
+          <a href="#features">Tính năng</a>
+          <a href="#failover">Failover</a>
+          <a href="#commands">Lệnh</a>
+          <a href="#faq">Hỏi đáp</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn-ghost btn-sm" href="https://github.com/tinhonline262/command-code-go-for-omp">GitHub</a>
+          <a class="btn btn-primary btn-sm" href="#steps">Cài plugin</a>
+          <details class="menu">
+            <summary aria-label="Mở menu"><span></span><span></span><span></span></summary>
+            <nav aria-label="Menu">
+              <a href="#steps">Cài đặt</a>
+              <a href="#features">Tính năng</a>
+              <a href="#failover">Failover</a>
+              <a href="#commands">Lệnh</a>
+              <a href="#faq">Hỏi đáp</a>
+              <a href="https://github.com/tinhonline262/command-code-go-for-omp">GitHub</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <canvas class="dots" data-scene="terrain" aria-hidden="true"></canvas>
+        <div class="hero-shade"></div>
+        <div class="frame">
+          <div class="frame-pad hero-grid">
+            <div class="hero-copy">
+              <a class="status" href="https://github.com/tinhonline262/command-code-go-for-omp"><i class="dot" aria-hidden="true"></i> Mã nguồn mở, giấy phép MIT <span aria-hidden="true">→</span></a>
+              <h1 class="display" aria-label="Hết hạn mức? omp tự sang key khác.">
+                <span aria-hidden="true" data-translate data-en="Out of quota?">Hết hạn mức?</span>
+                <span aria-hidden="true" data-translate data-en="omp takes the next key." class="glow">omp tự sang key khác.</span>
+              </h1>
+              <p class="lead">Plugin Command Code Go/GOAT cho omp. Mỗi tài khoản một dòng quota ngay dưới khung nhập, key nào cạn thì được cất tới giờ reset.</p>
+              <div class="command">
+                <code><span class="prompt" aria-hidden="true">$ </span><span id="install-command">curl -fsSL https://command-code.tkerouters.tech/install.sh | bash</span></code>
+                <button type="button" class="copy" data-copy="#install-command">Chép</button>
+              </div>
+              <div class="actions">
+                <a class="btn btn-primary btn-lg" href="#steps">Bắt đầu</a>
+                <a class="btn btn-secondary btn-lg" href="#failover">Xem failover</a>
+              </div>
+            </div>
+
+            <div class="glass" id="hero-sample">
+              <div class="glass-head">
+                <p class="eyebrow">Thanh quota</p>
+                <div class="glass-tools">
+                  <span class="badge">Dữ liệu mẫu</span>
+                  <button type="button" class="icon-btn" aria-label="Tạm dừng dữ liệu mẫu"></button>
+                </div>
+              </div>
+              <div class="accounts"></div>
+              <p class="glass-note" aria-live="off"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section flood" aria-label="Công nghệ">
+        <div class="frame marquee">
+          <ul>
+            <li>omp</li><li>Paseo</li><li>Command Code Go</li><li>GOAT</li><li>/alpha/generate</li><li>/cc-usage</li><li>/cc-keys</li><li>TypeScript</li><li>Bash</li><li>sha256</li><li>MIT</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section fall">
+        <div class="frame">
+          <p class="frame-pad statement" data-words data-highlight="từng tài khoản">Hạn mức 5 giờ, tuần và tháng tính theo từng tài khoản. Có nhiều key thì dùng cho hết, đúng lượt, không phải ngồi canh.</p>
+        </div>
+      </section>
+
+      <section class="section glow-right" id="steps">
+        <div class="frame">
+          <div class="frame-pad heading">
+            <p class="eyebrow">Ba bước</p>
+            <h2 class="title" data-words data-highlight="một lệnh">Từ máy trống tới thanh quota bằng một lệnh</h2>
+            <p class="lead">Máy cần có sẵn omp, curl, tar và shasum. Trình cài tải gói, đối chiếu sha256 rồi gọi <code>omp install</code>.</p>
+          </div>
+          <ol class="frame-pad stack">
+            <li class="panel">
+              <div class="panel-copy">
+                <span class="panel-number">1</span>
+                <h3>Cài plugin</h3>
+                <p>Chạy một lệnh curl. Gói được giải nén vào <code>~/.omp/plugins/src/</code> và omp liên kết thẳng tới đó. Muốn đọc trước thì <a href="install.sh">xem install.sh</a>.</p>
+              </div>
+              <div class="terminal" data-type>
+                <div class="terminal-head"><p>Trình cài</p><span class="badge">Minh họa</span></div>
+                <ol>
+                  <li class="cmd">$ curl -fsSL …/install.sh | bash</li>
+                  <li>omp-plugin downloading …/commandcode-go-for-omp.omp.tgz</li>
+                  <li class="ok">omp-plugin sha256 verified</li>
+                  <li>omp-plugin unpacking to ~/.omp/plugins/src/commandcode-go-for-omp</li>
+                  <li class="ok">omp-plugin done.</li>
+                </ol>
+              </div>
+            </li>
+            <li class="panel">
+              <div class="panel-copy">
+                <span class="panel-number">2</span>
+                <h3>Thêm key</h3>
+                <p>Khởi động lại omp hoặc chạy <code>/reload</code>, rồi thêm từng key <code>user_…</code> lấy ở <a href="https://commandcode.ai/settings">Command Code settings</a>. Key nằm trong kho thông tin đăng nhập của omp.</p>
+              </div>
+              <div class="terminal" data-type>
+                <div class="terminal-head"><p>Trong omp</p><span class="badge">Minh họa</span></div>
+                <ol>
+                  <li class="cmd">/cc-keys add user_…</li>
+                  <li class="ok">Added Command Code key user_Qm7…h2Kd.</li>
+                  <li class="cmd">/cc-keys</li>
+                  <li>Command Code keys  2  (active: #1)</li>
+                  <li>→ 1  user_a9F…x3Lp        in use</li>
+                  <li>  2  user_Qm7…h2Kd        ready</li>
+                </ol>
+              </div>
+            </li>
+            <li class="panel">
+              <div class="panel-copy">
+                <span class="panel-number">3</span>
+                <h3>Làm việc như thường</h3>
+                <p>Chọn một model <code>commandcode/…</code>. Thanh quota tự cập nhật khi agent dừng và mỗi 60 giây; đổi sang provider khác thì thanh ẩn đi.</p>
+              </div>
+              <div class="terminal" data-type>
+                <div class="terminal-head"><p>Dưới khung nhập</p><span class="badge">Minh họa</span></div>
+                <ol>
+                  <li>→ #1/2 user_a9F…x3Lp  5h <b class="ok">▓▓▓░░░░░░░ 31%</b>   Wk <b class="ok">▓▓░░░░░░░░ 18%</b>   Mo <b class="warn">▓▓▓▓▓▓▓░░░ 72%</b></li>
+                  <li>  #2/2 user_Qm7…h2Kd  5h <b class="ok">░░░░░░░░░░  0%</b>   Wk <b class="ok">▓░░░░░░░░░  6%</b>   Mo <b class="ok">▓▓░░░░░░░░ 15%</b></li>
+                </ol>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section glow-left" id="features">
+        <div class="frame">
+          <div class="split">
+            <div class="frame-pad heading">
+              <p class="eyebrow">Tính năng</p>
+              <h2 class="title" data-words data-highlight="giữ nguyên">Thêm thứ còn thiếu, giữ nguyên phần omp đã có</h2>
+              <p class="lead">omp có sẵn provider <code>commandcode</code>. Plugin gắn vào chính provider đó: không đăng ký provider mới, không thay catalog model, bảng giá hay routing.</p>
+            </div>
+            <div class="frame-pad colors" data-reveal>
+              <div class="card">
+                <h3>Màu của thanh quota</h3>
+                <dl>
+                  <div><dt>Dưới 70%</dt><dd><b class="ok">▓▓▓▓▓░░░░░ 48%</b></dd></div>
+                  <div><dt>Từ 70%</dt><dd><b class="warn">▓▓▓▓▓▓▓▓░░ 76%</b></dd></div>
+                  <div><dt>Từ 90%</dt><dd><b class="error">▓▓▓▓▓▓▓▓▓░ 93%</b></dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+          <ul class="features">
+            <li data-reveal><h3>Mỗi tài khoản một dòng</h3><p>Lưu bao nhiêu key thì thấy bấy nhiêu dòng quota, key đang dùng có dấu <code>→</code>.</p></li>
+            <li data-reveal><h3>Không gửi vào key đã cạn</h3><p>Trước mỗi lượt và mỗi request, plugin hỏi billing API. Hết cửa sổ nào thì key được cất tới giờ reset của cửa sổ đó.</p></li>
+            <li data-reveal><h3>Chạy được trên gói Go</h3><p>Request đi qua <code>/alpha/generate</code> đúng kiểu CLI chính thức, thay cho <code>/provider/v1</code> mà gói Go bị chặn.</p></li>
+            <li data-reveal><h3>Một kho key duy nhất</h3><p>Dùng chung kho với <code>/login commandcode</code>, nên trạng thái cất key vẫn còn sau khi khởi động lại.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section rise" id="failover">
+        <div class="frame">
+          <div class="frame-pad heading">
+            <p class="eyebrow">Failover</p>
+            <h2 class="title" data-words data-highlight="một key">Thử làm cạn một key giữa chừng</h2>
+            <p class="lead">Key đó được cất tới giờ reset, request sau đi bằng key kế tiếp còn dung lượng. Không có proxy nào đứng giữa.</p>
+          </div>
+          <div class="frame-pad console-wrap" data-reveal>
+            <div class="console" id="console">
+              <div class="console-head">
+                <p>Phiên omp <span class="badge">Giả lập</span></p>
+                <div>
+                  <button type="button" class="btn btn-ghost btn-sm" data-action="toggle">Tạm dừng</button>
+                  <button type="button" class="btn btn-ghost btn-sm" data-action="reset">Làm lại</button>
+                </div>
+              </div>
+              <div class="keys"></div>
+              <div class="console-log">
+                <p class="eyebrow">Nhật ký</p>
+                <ol aria-live="polite"></ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section fall" id="commands">
+        <div class="frame">
+          <div class="frame-pad heading">
+            <p class="eyebrow">Lệnh</p>
+            <h2 class="title" data-words data-highlight="hai lệnh">Mọi việc nằm trong hai lệnh</h2>
+            <p class="lead">Chọn một lệnh để xem omp trả về gì. Số liệu và key dưới đây là mẫu.</p>
+          </div>
+          <div class="viewer">
+            <div class="viewer-list" role="tablist" aria-label="Lệnh" aria-orientation="vertical">
+              <button type="button" role="tab" id="tab-usage" aria-controls="out-usage" aria-selected="true"><code>/cc-usage</code><span>Số dư, giới hạn, giờ reset và key đang dùng.</span></button>
+              <button type="button" role="tab" id="tab-keys" aria-controls="out-keys" aria-selected="false" tabindex="-1"><code>/cc-keys</code><span>Liệt kê key trong pool failover.</span></button>
+              <button type="button" role="tab" id="tab-add" aria-controls="out-add" aria-selected="false" tabindex="-1"><code>/cc-keys add user_…</code><span>Thêm một key vào pool.</span></button>
+              <button type="button" role="tab" id="tab-remove" aria-controls="out-remove" aria-selected="false" tabindex="-1"><code>/cc-keys remove &lt;n&gt;</code><span>Gỡ key theo số thứ tự.</span></button>
+            </div>
+            <div class="viewer-output">
+              <pre role="tabpanel" id="out-usage" aria-labelledby="tab-usage" tabindex="0">Command Code
+5 Hour            $3.10 / $10    reset Dec 28, 16:00
+Weekly            $7.20 / $40    reset Jan 2, 09:00
+Monthly credits   $50.40 / $70
+individual-goat
+Key               #1/2  user_a9F…x3Lp</pre>
+              <pre role="tabpanel" id="out-keys" aria-labelledby="tab-keys" tabindex="0" hidden>Command Code keys  2  (active: #1)
+→ 1  user_a9F…x3Lp        in use
+  2  user_Qm7…h2Kd        ready
+Add: /cc-keys add user_...   Remove: /cc-keys remove &lt;n&gt;</pre>
+              <pre role="tabpanel" id="out-add" aria-labelledby="tab-add" tabindex="0" hidden>Added Command Code key user_Qm7…h2Kd.</pre>
+              <pre role="tabpanel" id="out-remove" aria-labelledby="tab-remove" tabindex="0" hidden>Removed Command Code key user_Qm7…h2Kd.</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="frame">
+          <dl class="figures">
+            <div data-reveal><dt>lệnh curl để cài trên một máy đã có omp</dt><dd data-count="1">1</dd></div>
+            <div data-reveal><dt>cửa sổ hạn mức được theo dõi: 5 giờ, tuần, tháng</dt><dd data-count="3">3</dd></div>
+            <div data-reveal><dt>giây giữa hai lần làm mới thanh quota</dt><dd data-count="60">60</dd></div>
+            <div data-reveal><dt>provider mới phải cấu hình thêm trong omp</dt><dd data-count="0">0</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section glow-right" id="faq">
+        <div class="frame faq">
+          <div class="frame-pad heading">
+            <p class="eyebrow">Hỏi đáp</p>
+            <h2 class="title">Câu hỏi thường gặp</h2>
+          </div>
+          <div class="frame-pad accordion" data-reveal>
+            <details>
+              <summary>Đây có phải plugin chính thức không?</summary>
+              <p>Không. Dự án không liên kết với Command Code hay omp. Phần sinh văn bản và billing dùng các đường <code>/alpha/*</code> không có tài liệu, có thể đổi bất cứ lúc nào.</p>
+            </details>
+            <details>
+              <summary>Cần gói Command Code nào?</summary>
+              <p>Gói Go hoặc GOAT có cho phép model bạn chọn, kèm một key <code>user_…</code>. Plugin miễn phí; tiền gói trả cho Command Code.</p>
+            </details>
+            <details>
+              <summary>Key của tôi đi đâu?</summary>
+              <p>Lưu trong kho thông tin đăng nhập của omp trên máy bạn, và chỉ gửi tới API của Command Code. Đặt <code>COMMANDCODE_BASE_URL</code> thì các lệnh hỏi billing đi tới địa chỉ đó. Trang này không nhận key.</p>
+            </details>
+            <details>
+              <summary>Cài bằng <code>curl | bash</code> có an toàn không?</summary>
+              <p>Hãy <a href="install.sh">đọc install.sh</a> trước khi chạy. Trình cài đối chiếu sha256 của gói, nhưng mã băm nằm cùng máy chủ nên chỉ bắt được tệp hỏng, không chống được máy chủ bị chiếm. Extension của omp chạy với quyền của bạn, mã nguồn nằm trên GitHub.</p>
+            </details>
+            <details>
+              <summary>Cập nhật và gỡ thế nào?</summary>
+              <p>Cập nhật: chạy lại lệnh cài. Gỡ: <code>omp plugin uninstall commandcode-go-for-omp</code>. Key đã thêm vẫn nằm trong omp.</p>
+            </details>
+            <details>
+              <summary>Mã này từ đâu ra?</summary>
+              <p>Phái sinh từ <a href="https://github.com/gonegirl07/commandcode-go-for-pi">gonegirl07/commandcode-go-for-pi</a>, vốn dựa trên <a href="https://github.com/safzanpirani/pi-commandcode-provider">safzanpirani/pi-commandcode-provider</a>. Cả hai theo giấy phép MIT.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing">
+        <canvas class="dots" data-scene="globe" aria-hidden="true"></canvas>
+        <div class="frame">
+          <div class="frame-pad closing-copy">
+            <p class="eyebrow">Cài đặt</p>
+            <h2 class="display" data-words data-highlight="một dòng quota">Mỗi tài khoản, một dòng quota</h2>
+            <p class="lead">Dán lệnh này vào máy đang chạy omp, rồi <code>/reload</code>.</p>
+            <div class="command">
+              <code><span class="prompt" aria-hidden="true">$ </span>curl -fsSL https://command-code.tkerouters.tech/install.sh | bash</code>
+              <button type="button" class="copy" data-copy="#install-command">Chép</button>
+            </div>
+            <div class="actions">
+              <a class="btn btn-secondary btn-lg" href="https://github.com/tinhonline262/command-code-go-for-omp">Mã nguồn ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="frame">
+        <div class="frame-pad footer-grid">
+          <div>
+            <p class="logo"><span>cc-go<em>/omp</em></span></p>
+            <p class="footer-about">Plugin Command Code Go/GOAT cho omp. Dự án cộng đồng, không liên kết với Command Code.</p>
+          </div>
+          <nav aria-label="Dự án">
+            <p class="eyebrow">Dự án</p>
+            <a href="https://github.com/tinhonline262/command-code-go-for-omp">Mã nguồn</a>
+            <a href="https://github.com/tinhonline262/command-code-go-for-omp/issues">Báo lỗi</a>
+            <a href="https://github.com/tinhonline262/command-code-go-for-omp/blob/main/CONTRIBUTING.md">Đóng góp</a>
+          </nav>
+          <nav aria-label="Tệp phát hành">
+            <p class="eyebrow">Tệp phát hành</p>
+            <a href="install.sh">install.sh</a>
+            <a href="commandcode-go-for-omp.omp.tgz">Gói plugin</a>
+            <a href="sha256.txt">sha256.txt</a>
+            <a href="manifest.json">manifest.json</a>
+          </nav>
+          <nav aria-label="Pháp lý">
+            <p class="eyebrow">Giấy phép</p>
+            <a href="https://github.com/tinhonline262/command-code-go-for-omp/blob/main/LICENSE">MIT</a>
+            <a href="https://github.com/tinhonline262/command-code-go-for-omp/blob/main/src/LICENSE">MIT của bản gốc</a>
+            <a href="https://github.com/tinhonline262/command-code-go-for-omp/security">Bảo mật</a>
+          </nav>
+        </div>
+        <p class="frame-pad copyright">© 2026 Huynh Trong Tinh. Mã nguồn theo giấy phép MIT.</p>
+      </div>
+    </footer>
+  </body>
+</html>
