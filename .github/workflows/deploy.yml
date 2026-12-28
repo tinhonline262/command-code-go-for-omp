@@ -1,0 +1,55 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  VPS_HOST: 100.68.150.87   # tailscale IP of 139-162-57-181 (linode)
+  VPS_PORT: "1980"
+  VPS_USER: root
+  VPS_PATH: /var/www/omp-commandcode-plugin
+  DOMAIN: command-code.tkerouters.tech
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-vps
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Tailscale
+        uses: tailscale/github-action@v3
+        with:
+          authkey: ${{ secrets.TAILSCALE_AUTHKEY }}
+          hostname: omp-ci
+
+      - name: Build plugin tarball + manifest
+        run: bash build-plugin.sh
+
+      - name: Install deploy SSH key
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+
+      - name: Deploy artifacts
+        run: |
+          for f in commandcode-go-for-pi.omp.tgz sha256.txt manifest.json; do
+            scp -o StrictHostKeyChecking=accept-new -P "$VPS_PORT" -i ~/.ssh/id_deploy \
+              "out/$f" "$VPS_USER@$VPS_HOST:$VPS_PATH/"
+          done
+          scp -o StrictHostKeyChecking=accept-new -P "$VPS_PORT" -i ~/.ssh/id_deploy \
+            install.sh "$VPS_USER@$VPS_HOST:$VPS_PATH/"
+
+      - name: Reload nginx + verify live
+        run: |
+          ssh -o StrictHostKeyChecking=accept-new -p "$VPS_PORT" -i ~/.ssh/id_deploy \
+            "$VPS_USER@$VPS_HOST" \
+            'chown -R www-data:www-data '"$VPS_PATH"' && nginx -t && nginx -s reload'
+          curl -fsS -o /dev/null -w "install.sh: %{http_code}\n" "https://$DOMAIN/install.sh"
+          curl -fsS -o /dev/null -w "tgz:        %{http_code}\n" "https://$DOMAIN/commandcode-go-for-pi.omp.tgz"

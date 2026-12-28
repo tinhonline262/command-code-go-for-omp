@@ -44,7 +44,7 @@ require shasum || true # fall through; sha256 below chooses the available tool
 resolve_base() {
 	if [[ -n "$PLUGIN_BASE_URL" ]]; then echo "$PLUGIN_BASE_URL"; return; fi
 	# Invoked via `curl URL/install.sh | bash` — no $0, no BASH_SOURCE. Fall back to default.
-	echo "https://HOST/omp-commandcode-plugin"
+	echo "https://command-code.tkerouters.tech"
 }
 
 BASE_URL="$(resolve_base)"

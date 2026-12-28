@@ -16,18 +16,18 @@ multi-key failover.
 
 ## Cài trên máy/server khác
 
-Host `install.sh` + `commandcode-go-for-pi.omp.tgz` + `sha256.txt` cùng thư mục,
-rồi:
+Deploy tự động qua GitHub Actions lên `command-code.tkerouters.tech` (nginx +
+Cloudflare + HTTPS). Cài trên bất kỳ máy nào:
 
 ```console
-curl -fsSL https://HOST/v1/install.sh | bash
+curl -fsSL https://command-code.tkerouters.tech/install.sh | bash
 ```
 
-Nếu artifacts ở đường dẫn khác:
+Nếu muốn trỏ artifacts ở nơi khác:
 
 ```console
-PLUGIN_BASE_URL=https://HOST/path \
-  curl -fsSL https://HOST/v1/install.sh | bash
+PLUGIN_BASE_URL=https://command-code.tkerouters.tech \
+  curl -fsSL https://command-code.tkerouters.tech/install.sh | bash
 ```
 
 Sau khi cài: restart omp hoặc `/reload`, rồi check:
@@ -38,13 +38,20 @@ Sau khi cài: restart omp hoặc `/reload`, rồi check:
 /cc-keys
 ```
 
-## Rebuild sau khi sửa extension
+## Deploy / Rebuild sau khi sửa extension
+
+Push lên `main` → GitHub Actions tự build tarball + ssh/scp lên VPS
+(`139.162.57.181` qua tailscale `100.68.150.87:1980`) → reload nginx. Tự build cục bộ:
 
 ```console
 bash build-plugin.sh
 ```
 
-rồi push lại `out/` (tarball + sha256 đổi).
+## CICD
+
+- Workflow: `.github/workflows/deploy.yml` (push `main` hoặc `workflow_dispatch`).
+- Secrets cần: `TAILSCALE_AUTHKEY`, `VPS_SSH_KEY` (deploy key SSH).
+- Nginx site (VPS): `command-code.tkerouters.tech` → `/var/www/omp-commandcode-plugin`, certbot TLS tự gia hạn.
 
 ## Verified
 
