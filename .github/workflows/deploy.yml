@@ -39,7 +39,7 @@ jobs:
 
       - name: Deploy artifacts
         run: |
-          for f in commandcode-go-for-pi.omp.tgz sha256.txt manifest.json; do
+          for f in commandcode-go-for-omp.omp.tgz sha256.txt manifest.json; do
             scp -o StrictHostKeyChecking=accept-new -P "$VPS_PORT" -i ~/.ssh/id_deploy \
               "out/$f" "$VPS_USER@$VPS_HOST:$VPS_PATH/"
           done
@@ -52,4 +52,4 @@ jobs:
             "$VPS_USER@$VPS_HOST" \
             'chown -R www-data:www-data '"$VPS_PATH"' && nginx -t && nginx -s reload'
           curl -fsS -o /dev/null -w "install.sh: %{http_code}\n" "https://$DOMAIN/install.sh"
-          curl -fsS -o /dev/null -w "tgz:        %{http_code}\n" "https://$DOMAIN/commandcode-go-for-pi.omp.tgz"
+          curl -fsS -o /dev/null -w "tgz:        %{http_code}\n" "https://$DOMAIN/commandcode-go-for-omp.omp.tgz"
