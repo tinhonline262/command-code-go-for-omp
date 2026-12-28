@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# build-plugin.sh — package the commandcode-go-for-pi omp plugin into a
+# build-plugin.sh — package the commandcode-go-for-omp omp plugin into a
 # curl-installable tarball + content manifest.
 #
 # The source of truth is ./src (itself a copy of the omp plugin repository
@@ -8,12 +8,12 @@
 # extension omp/commandcode-quota.ts — the version currently working on this
 # machine). Host the two artifacts next to install.sh:
 #
-#   https://HOST/omp-commandcode-plugin/commandcode-go-for-pi.omp.tgz
-#   https://HOST/omp-commandcode-plugin/sha256.txt             (optional)
+#   https://HOST/command-code-go-for-omp/commandcode-go-for-omp.omp.tgz
+#   https://HOST/command-code-go-for-omp/sha256.txt             (optional)
 #
 # Install on another machine:
 #
-#   curl -fsSL https://HOST/omp-commandcode-plugin/install.sh | bash
+#   curl -fsSL https://command-code.tkerouters.tech/install.sh | bash
 #
 set -euo pipefail
 
@@ -39,21 +39,21 @@ cp -R "$src/test" "$staged/test"
 mkdir -p "$out"
 
 version="$(node -p 'require("./src/package.json").version')"
-tar -C "$tmp" -czf "$out/commandcode-go-for-pi.omp.tgz" pkg
-shasum -a 256 "$out/commandcode-go-for-pi.omp.tgz" | awk '{print $1}' > "$out/sha256.txt"
+tar -C "$tmp" -czf "$out/commandcode-go-for-omp.omp.tgz" pkg
+shasum -a 256 "$out/commandcode-go-for-omp.omp.tgz" | awk '{print $1}' > "$out/sha256.txt"
 
 cat > "$out/manifest.json" <<EOF
 {
-  "name": "commandcode-go-for-pi",
+  "name": "commandcode-go-for-omp",
   "version": "$version",
   "target": "omp",
   "extension": "omp/commandcode-quota.ts",
-  "archive": "commandcode-go-for-pi.omp.tgz",
+  "archive": "commandcode-go-for-omp.omp.tgz",
   "sha256": "$(cat "$out/sha256.txt")"
 }
 EOF
 
 echo "Built:"
-echo "  $out/commandcode-go-for-pi.omp.tgz"
+echo "  $out/commandcode-go-for-omp.omp.tgz"
 echo "  $out/sha256.txt"
 echo "  $out/manifest.json"

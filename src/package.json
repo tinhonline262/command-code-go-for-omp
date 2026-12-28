@@ -1,5 +1,5 @@
 {
-  "name": "commandcode-go-for-pi",
+  "name": "commandcode-go-for-omp",
   "version": "0.1.0",
   "description": "A single Pi extension for Command Code Go/GOAT models, reasoning controls, a live quota bar, and usage reporting.",
   "keywords": [

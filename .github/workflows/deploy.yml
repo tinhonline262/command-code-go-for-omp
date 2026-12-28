@@ -9,7 +9,7 @@ env:
   VPS_HOST: 100.68.150.87   # tailscale IP of 139-162-57-181 (linode)
   VPS_PORT: "1980"
   VPS_USER: root
-  VPS_PATH: /var/www/omp-commandcode-plugin
+  VPS_PATH: /var/www/command-code-go-for-omp
   DOMAIN: command-code.tkerouters.tech
 
 jobs:

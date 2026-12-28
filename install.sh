@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# install.sh — curl installer for the commandcode-go-for-pi omp plugin.
+# install.sh — curl installer for the commandcode-go-for-omp omp plugin.
 #
 # Installs the Command Code omp extension (quota bar, omp usage limits,
 # /cc-usage, /cc-keys multi-key failover) on another machine/server running
@@ -27,7 +27,7 @@ set -euo pipefail
 # script was invoked; fall back to a documented default.
 PLUGIN_BASE_URL="${PLUGIN_BASE_URL:-}"
 
-NAME="commandcode-go-for-pi"
+NAME="commandcode-go-for-omp"
 ARCHIVE="${NAME}.omp.tgz"
 VERSION="0.1.0"
 
@@ -75,7 +75,7 @@ fi
 # leave a broken symlink after this script exits. Install into the omp user
 # data dir next to the plugin store.
 install_scope="${OMP_DATA_DIR:-$HOME/.omp}"
-dst="$install_scope/plugins/src/commandcode-go-for-pi"
+dst="$install_scope/plugins/src/commandcode-go-for-omp"
 mkdir -p "$dst"
 log "unpacking to $dst (persistent: omp install links this dir)"
 tar -xzf "$tmp/$ARCHIVE" -C "$dst" --strip-components=1
