@@ -1176,8 +1176,12 @@ export default function (pi) {
 
 	// A quota rejection that still reached the gateway: park that key so the next
 	// request (and any retry that re-resolves credentials) uses a sibling.
+	// auto_retry_start carries no provider — gate on the session model so a
+	// quota error from another provider (e.g. a lyber 429) cannot park a
+	// healthy Command Code key.
 	pi.on("auto_retry_start", async (event, ctx) => {
 		widgetCtx = ctx ?? widgetCtx;
+		if (ctx?.model?.provider !== PROVIDER) return;
 		const message = String(event?.errorMessage ?? "");
 		if (!/quota|credit|insufficient|exceed|balance|limit/i.test(message)) return;
 		const key = await activeKey(ctx);
